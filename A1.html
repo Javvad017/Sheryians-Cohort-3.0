@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A1 - CSS Positioning Assignment</title>
+    <style>
+      /* ===== RESET & BASE ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f0f4f8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        gap: 40px;
+        padding: 40px 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+        color: #1a202c;
+        text-align: center;
+      }
+
+      p.subtitle {
+        font-size: 14px;
+        color: #718096;
+        text-align: center;
+        margin-top: 6px;
+      }
+
+      /* ===== PROFILE CARD ===== */
+
+      /*
+        position: relative on .card means:
+        - The card stays in normal document flow
+        - It becomes the "anchor" for any absolute children inside it
+      */
+      .card {
+        position: relative; /* 🔑 KEY: Makes this the reference point */
+        width: 300px;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 36px 24px 24px;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* ===== AVATAR WRAPPER ===== */
+
+      /*
+        position: relative on .avatar-wrapper means:
+        - It stays in its normal spot inside the card
+        - The green online-dot INSIDE it will use THIS as its reference
+      */
+      .avatar-wrapper {
+        position: relative; /* 🔑 KEY: Online dot will anchor to this */
+        display: inline-block;
+        margin-bottom: 16px;
+      }
+
+      .avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #e2e8f0;
+        display: block;
+      }
+
+      /* Avatar placeholder (in case no image) */
+      .avatar-placeholder {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: white;
+        font-weight: bold;
+        border: 3px solid #e2e8f0;
+      }
+
+      /*
+        position: absolute on .online-dot means:
+        - It is REMOVED from normal document flow
+        - It positions itself relative to .avatar-wrapper (nearest relative parent)
+        - bottom: 4px → 4px from the bottom edge of .avatar-wrapper
+        - right: 4px  → 4px from the right edge of .avatar-wrapper
+      */
+      .online-dot {
+        position: absolute; /* 🔑 KEY: Floats over the avatar */
+        bottom: 4px;
+        right: 4px;
+        width: 18px;
+        height: 18px;
+        background-color: #48bb78; /* green = online */
+        border-radius: 50%;
+        border: 3px solid #ffffff; /* white border makes it pop */
+      }
+
+      /* ===== NOTIFICATION BADGE on top-right of card ===== */
+
+      /*
+        position: absolute on .notification-badge means:
+        - It floats over the card
+        - It anchors to .card (the nearest position: relative parent)
+        - top: -10px  → 10px above the card's top edge
+        - right: -10px → 10px outside the card's right edge
+      */
+      .notification-badge {
+        position: absolute; /* 🔑 KEY: Floats over the top-right corner */
+        top: -10px;
+        right: -10px;
+        background-color: #f56565; /* red = notifications */
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #ffffff;
+      }
+
+      /* ===== CARD CONTENT ===== */
+      .card-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1a202c;
+        margin-bottom: 4px;
+      }
+
+      .card-role {
+        font-size: 13px;
+        color: #718096;
+        margin-bottom: 16px;
+      }
+
+      .card-stats {
+        display: flex;
+        justify-content: space-around;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 16px;
+        margin-top: 8px;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 18px;
+        font-weight: 700;
+        color: #2d3748;
+      }
+
+      .stat-label {
+        font-size: 11px;
+        color: #a0aec0;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* ===== FOLLOW BUTTON ===== */
+
+      /*
+        The .follow-btn uses position: absolute to pin itself
+        at the bottom-center of .card.
+        transform: translateX(-50%) centers it horizontally.
+      */
+      .follow-btn {
+        position: absolute; /* 🔑 KEY: Sticks to bottom of card */
+        bottom: -18px;
+        left: 50%;
+        transform: translateX(-50%); /* shift left by 50% of its own width */
+        background-color: #667eea;
+        color: white;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 4px 14px rgba(102, 126, 234, 0.5);
+      }
+
+      /* ===== LABEL SECTION (explains what's what) ===== */
+      .label-box {
+        background: #1a202c;
+        color: #e2e8f0;
+        border-radius: 12px;
+        padding: 20px 24px;
+        max-width: 380px;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .label-box h3 {
+        font-size: 14px;
+        color: #a3bffa;
+        margin-bottom: 10px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .rel {
+        color: #68d391; /* green for relative */
+        font-weight: bold;
+      }
+
+      .abs {
+        color: #f6ad55; /* orange for absolute */
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE TITLE -->
+    <div>
+      <h1>A1 – CSS Positioning Assignment</h1>
+      <p class="subtitle">Using position: relative &amp; position: absolute</p>
+    </div>
+
+    <!--
+      WRAPPER with extra padding to make room for the button that "overflows" below
+    -->
+    <div style="padding-bottom: 30px; margin-bottom: 10px;">
+
+      <!--
+        .card → position: RELATIVE
+        Acts as the containing block for all absolutely positioned children
+      -->
+      <div class="card">
+
+        <!--
+          .notification-badge → position: ABSOLUTE
+          Anchors to .card
+          top: -10px, right: -10px → floats over top-right corner
+        -->
+        <div class="notification-badge">3</div>
+
+        <!--
+          .avatar-wrapper → position: RELATIVE
+          Acts as anchor for the .online-dot inside it
+        -->
+        <div class="avatar-wrapper">
+          <!-- Avatar image placeholder using initials -->
+          <div class="avatar-placeholder">AK</div>
+
+          <!--
+            .online-dot → position: ABSOLUTE
+            Anchors to .avatar-wrapper (nearest relative parent)
+            bottom: 4px, right: 4px → bottom-right of avatar
+          -->
+          <div class="online-dot"></div>
+        </div>
+
+        <p class="card-name">Aarav Kumar</p>
+        <p class="card-role">Frontend Developer · Mumbai</p>
+
+        <div class="card-stats">
+          <div class="stat">
+            <p class="stat-number">128</p>
+            <p class="stat-label">Posts</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">4.2k</p>
+            <p class="stat-label">Followers</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">310</p>
+            <p class="stat-label">Following</p>
+          </div>
+        </div>
+
+        <!--
+          .follow-btn → position: ABSOLUTE
+          Anchors to .card
+          bottom: -18px → 18px below the card's bottom edge
+          left: 50% + transform → perfectly centered
+        -->
+        <button class="follow-btn">+ Follow</button>
+
+      </div>
+    </div>
+
+    <!-- EXPLANATION BOX -->
+    <div class="label-box">
+      <h3>What's happening here?</h3>
+      <p>
+        <span class="rel">position: relative</span> is applied to
+        <strong>.card</strong> and <strong>.avatar-wrapper</strong><br/>
+        → They stay in normal flow and become reference points.
+      </p>
+      <br/>
+      <p>
+        <span class="abs">position: absolute</span> is applied to:<br/>
+        → <strong>🔴 .notification-badge</strong> (top-right of card)<br/>
+        → <strong>🟢 .online-dot</strong> (bottom-right of avatar)<br/>
+        → <strong>🔵 .follow-btn</strong> (bottom-center of card)
+      </p>
+      <br/>
+      <p>Each absolute element lifts out of flow and pins to its
+        nearest <span class="rel">relative</span> parent.</p>
+    </div>
+
+  </body>
+</html>
