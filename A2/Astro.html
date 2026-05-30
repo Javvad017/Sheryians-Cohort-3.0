@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Astro – Winter Armor</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f7f7f5;
+      color: #111;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      display: flex;                        /* FLEX: horizontal layout */
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .nav-logo { font-size: 20px; font-weight: 900; letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #333; font-size: 13px; font-weight: 500; }
+    .nav-links a:hover { color: #e8601c; }
+    .nav-icons { display: flex; gap: 18px; font-size: 18px; cursor: pointer; }
+
+    /* ── PRODUCT SECTION ── */
+    .product {
+      display: flex;                        /* FLEX: image | details side by side */
+      gap: 40px;
+      padding: 40px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── LEFT: IMAGE AREA ── */
+    .product-image-area {
+      position: relative;                   /* RELATIVE: anchor for badge */
+      flex: 1.2;
+      background: #ece9e1;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      overflow: hidden;
+    }
+
+    .product-image-area img {
+      width: 80%;
+      object-fit: contain;
+      z-index: 1;
+    }
+
+    /* ABSOLUTE: "NEW" badge floats top-left of image box */
+    .new-badge {
+      position: absolute;                   /* ABSOLUTE → anchors to .product-image-area */
+      top: 20px;
+      left: 20px;
+      background: #e8601c;
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 4px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    /* ABSOLUTE: decorative circle behind jacket */
+    .bg-circle {
+      position: absolute;                   /* ABSOLUTE → decorative background */
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(232, 96, 28, 0.08);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Thumbnail row */
+    .thumbnails {
+      display: flex;                        /* FLEX: row of thumbs */
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      background: #ece9e1;
+      border: 2px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb.active { border-color: #e8601c; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── RIGHT: PRODUCT DETAILS ── */
+    .product-details {
+      flex: 1;
+      display: flex;                        /* FLEX: column layout */
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 10px;
+    }
+
+    .product-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e8601c;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .product-name {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #111;
+    }
+
+    .product-name span { color: #e8601c; }
+
+    .product-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+      max-width: 380px;
+    }
+
+    /* SIZE SELECTOR */
+    .label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 8px;
+    }
+
+    .sizes {
+      display: flex;                        /* FLEX: size buttons in a row */
+      gap: 10px;
+    }
+
+    .size-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid #ddd;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .size-btn.active {
+      background: #111;
+      color: white;
+      border-color: #111;
+    }
+
+    /* COLOR SELECTOR */
+    .colors {
+      display: flex;                        /* FLEX: color circles in a row */
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* RELATIVE + ABSOLUTE: selected color gets a ring */
+    .color-dot {
+      position: relative;                   /* RELATIVE: anchor for ring */
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .color-dot.active::after {
+      content: "";
+      position: absolute;                   /* ABSOLUTE: ring around selected dot */
+      top: -4px; left: -4px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2px solid #111;
+    }
+
+    /* ADD TO BAG BUTTON */
+    .add-btn {
+      background: #e8601c;
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    /* FEATURES GRID */
+    .features {
+      display: flex;                        /* FLEX: feature cards in a row */
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 14px;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .feature-card .icon { font-size: 20px; margin-bottom: 6px; }
+    .feature-card .feat-title { font-size: 11px; font-weight: 700; color: #111; }
+    .feature-card .feat-sub { font-size: 10px; color: #999; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">ASTRO.</div>
+    <ul class="nav-links">
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Category</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span>🔍</span>
+      <span>🛒</span>
+      <span>👤</span>
+    </div>
+  </nav>
+
+  <!-- PRODUCT LAYOUT -->
+  <div class="product">
+
+    <!-- LEFT: IMAGE -->
+    <div>
+      <!--
+        position: RELATIVE → .product-image-area
+        position: ABSOLUTE → .new-badge and .bg-circle inside it
+      -->
+      <div class="product-image-area">
+        <div class="new-badge">New</div>
+        <div class="bg-circle"></div>
+        <img
+          src="https://images.unsplash.com/photo-1547949003-9792a18a2601?w=500&q=80"
+          alt="Astro Winter Jacket"
+        />
+      </div>
+
+      <!-- THUMBNAILS -->
+      <div class="thumbnails">
+        <div class="thumb active">
+          <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?w=100&q=60" alt="thumb1"/>
+        </div>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=100&q=60" alt="thumb2"/>
+        </div>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=100&q=60" alt="thumb3"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: DETAILS -->
+    <div class="product-details">
+      <p class="product-tag">New · Winter Drop</p>
+      <h1 class="product-name">ASTRO WINTER<br/>ARMOR <span>II</span></h1>
+      <p class="product-price">$560</p>
+      <p class="product-desc">
+        A next-gen cold war jacket. The epitome of retro style and the resilience you need for extreme winter conditions. Engineered to provide versatile function for your winter wardrobe.
+      </p>
+
+      <!-- SIZE -->
+      <div>
+        <p class="label">Size</p>
+        <div class="sizes">
+          <button class="size-btn">S</button>
+          <button class="size-btn active">M</button>
+          <button class="size-btn">L</button>
+          <button class="size-btn">XL</button>
+        </div>
+      </div>
+
+      <!-- COLOR -->
+      <div>
+        <p class="label">Color</p>
+        <div class="colors">
+          <!--
+            position: RELATIVE on .color-dot
+            position: ABSOLUTE on ::after pseudo-element (the ring)
+          -->
+          <div class="color-dot active" style="background:#d4c5a9;"></div>
+          <div class="color-dot" style="background:#222;"></div>
+          <div class="color-dot" style="background:#cc0000;"></div>
+          <div class="color-dot" style="background:#fff; border:1px solid #ddd;"></div>
+        </div>
+      </div>
+
+      <button class="add-btn">+ Add to Bag</button>
+
+      <!-- FEATURES -->
+      <div class="features">
+        <div class="feature-card">
+          <div class="icon">🧱</div>
+          <div class="feat-title">3x Water Repellent</div>
+          <div class="feat-sub">Latest repels rain, snow and sleet effectively</div>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🫧</div>
+          <div class="feat-title">3D Areas Puffered</div>
+          <div class="feat-sub">Filling firmly in pattern, up to -10°C</div>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🧣</div>
+          <div class="feat-title">Insulation</div>
+          <div class="feat-sub">Multi-functional pattern for support extreme conditions</div>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🎒</div>
+          <div class="feat-title">Utility Pockets</div>
+          <div class="feat-sub">Multiple pockets for placement of gear on the go</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

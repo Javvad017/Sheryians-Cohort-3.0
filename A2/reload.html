@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reload – Brand Agency</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Georgia", serif;
+      background: #f2ede8;
+      color: #111;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      display: flex;                      /* FLEX: logo + links in a row */
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: #f2ede8;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 900;
+      font-family: "Segoe UI", sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;                      /* FLEX: nav items in a row */
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* ── HERO ── */
+    /*
+      position: relative on .hero
+      → anchor for the .shape-tag (ABSOLUTE) floating top-right
+    */
+    .hero {
+      position: relative;               /* RELATIVE: anchor for floating tag */
+      display: flex;                    /* FLEX: text | images side by side */
+      gap: 0;
+      padding: 60px 48px 40px;
+      align-items: flex-start;
+    }
+
+    /* ABSOLUTE: "Shape The Future" tag floats top-right */
+    .shape-tag {
+      position: absolute;               /* ABSOLUTE → top-right of .hero */
+      top: 60px;
+      right: 48px;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #999;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .hero-left {
+      flex: 1.2;
+      padding-right: 40px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 900;
+      line-height: 1.0;
+      text-transform: uppercase;
+      color: #111;
+      letter-spacing: -1px;
+    }
+
+    /* Red italic word */
+    .hero-title .italic-red {
+      color: #c0392b;
+      font-style: italic;
+    }
+
+    /* Inline images inside title */
+    .title-img {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+
+    .hero-sub {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+      max-width: 420px;
+      margin-top: 28px;
+    }
+
+    /* LATEST PROJECTS link */
+    .latest-link {
+      display: inline-flex;
+      flex-direction: column;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #c0392b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 48px;
+      text-decoration: none;
+      border-left: 2px solid #c0392b;
+      padding-left: 10px;
+      line-height: 1.6;
+    }
+
+    /* ── IMAGE GRID (right side of hero) ── */
+    .hero-images {
+      flex: 1;
+      display: flex;                    /* FLEX: 3 images in a row */
+      gap: 10px;
+      align-items: flex-end;
+      padding-top: 80px;
+    }
+
+    /*
+      position: relative on .img-wrap
+      → anchor for .img-label (ABSOLUTE) at bottom of each image
+    */
+    .img-wrap {
+      position: relative;               /* RELATIVE: anchor for label */
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+    }
+
+    /* ABSOLUTE: label at bottom of each image */
+    .img-label {
+      position: absolute;               /* ABSOLUTE → bottom of .img-wrap */
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.85);
+      font-family: "Segoe UI", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #111;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── BOTTOM TAGLINE ── */
+    .tagline {
+      padding: 40px 48px;
+      border-top: 1px solid #ddd;
+    }
+
+    .tagline h2 {
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: #111;
+    }
+
+    .tagline h2 .outline {
+      -webkit-text-stroke: 1.5px #111;
+      color: transparent;
+    }
+
+    .tagline-bottom {
+      display: flex;                    /* FLEX: tagline text + desc side by side */
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .tagline-desc {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #777;
+      max-width: 380px;
+      line-height: 1.7;
+    }
+
+    /* ── ASTERISK DECORATION ── */
+    /*
+      position: relative on .asterisk-wrap
+      position: absolute on .asterisk
+    */
+    .asterisk-wrap {
+      position: relative;               /* RELATIVE: anchor for asterisk */
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .asterisk {
+      position: absolute;               /* ABSOLUTE: decorative star symbol */
+      top: 0; left: 0;
+      font-size: 40px;
+      color: #c0392b;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">RELOAD</div>
+    <ul class="nav-links">
+      <li><a href="#">Work</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <span>EN</span>
+      <span>☰</span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <!--
+    position: RELATIVE → .hero
+    position: ABSOLUTE → .shape-tag
+  -->
+  <section class="hero">
+    <div class="shape-tag">Shape The Future</div>
+
+    <div class="hero-left">
+      <h1 class="hero-title">
+        RELOAD DESIGNS MAKE<br/>
+        BRAND SYSTEMS
+        <img
+          src="https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?w=80&q=70"
+          class="title-img" alt="person"/>
+        THAT<br/>
+        REDEFINE <span class="italic-red">MODERN</span><br/>
+        VISUAL CULTURE
+      </h1>
+      <p class="hero-sub">
+        Reload builds brands that cut through noise, challenge clichés, and actually set. We combine identity, strategy, and story — all in one. Since our launch, we've partnered with the world's most ambitious companies.
+      </p>
+      <a href="#" class="latest-link">
+        OUR<br/>LATEST<br/>PROJECTS
+      </a>
+    </div>
+
+    <!-- RIGHT: IMAGE GRID -->
+    <!--
+      position: RELATIVE → each .img-wrap
+      position: ABSOLUTE → .img-label inside each
+    -->
+    <div class="hero-images">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?w=300&q=70" alt="person1"/>
+        <span class="img-label">Identity</span>
+      </div>
+      <div class="img-wrap" style="margin-bottom: 30px;">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&q=70" alt="person2"/>
+        <span class="img-label">Strategy</span>
+      </div>
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=70" alt="person3"/>
+        <span class="img-label">Vision</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM TAGLINE -->
+  <section class="tagline">
+    <h2>
+      EVERYTHING <span class="outline">YOUR</span><br/>
+      BRAND NEEDS TO GROW
+    </h2>
+    <div class="tagline-bottom">
+      <!--
+        position: RELATIVE → .asterisk-wrap
+        position: ABSOLUTE → .asterisk
+      -->
+      <div class="asterisk-wrap">
+        <span class="asterisk">✳</span>
+      </div>
+      <p class="tagline-desc">
+        Reload offers strategic branding, visual identity, and creative direction — built to cut through noise and deliver results. From concepting to execution, we design systems that grow with your business.
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>
