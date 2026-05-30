@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NFT Art Gallery</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #1a0a2e;
+      color: #fff;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      display: flex;                    /* FLEX: logo + links */
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      border-bottom: 1px solid #2e1a4a;
+    }
+
+    .nav-logo {
+      display: flex;                    /* FLEX: icon + text */
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .nav-right {
+      display: flex;                    /* FLEX: search + icon */
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .see-all {
+      color: #a855f7;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;                    /* FLEX: title + see all */
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 32px 16px;
+    }
+
+    .section-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: flex;                    /* FLEX: two rows of cards */
+      flex-direction: column;
+      gap: 16px;
+      padding: 0 32px 32px;
+    }
+
+    .cards-row {
+      display: flex;                    /* FLEX: 4 cards in a row */
+      gap: 16px;
+    }
+
+    /*
+      position: relative on .nft-card
+      → anchor for .like-btn and .card-number (ABSOLUTE)
+    */
+    .nft-card {
+      position: relative;              /* RELATIVE: anchor for badges */
+      background: #2a1245;
+      border-radius: 14px;
+      overflow: hidden;
+      flex: 1;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .nft-card:hover { transform: translateY(-4px); }
+
+    .nft-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 12px;
+    }
+
+    .card-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    /* Place Bid button */
+    .bid-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /*
+      position: absolute on .like-btn
+      → floats top-right of each card
+    */
+    .like-btn {
+      position: absolute;              /* ABSOLUTE → top-right of .nft-card */
+      top: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /*
+      position: absolute on .card-price
+      → floats bottom-left of the image area
+    */
+    .card-price {
+      position: absolute;              /* ABSOLUTE → bottom of image */
+      bottom: 70px;
+      left: 10px;
+      background: rgba(124, 58, 237, 0.85);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-icon">🎨</div>
+      ArtSpace
+    </div>
+    <div class="nav-right">
+      <span>🔍</span>
+      <span>👤</span>
+    </div>
+  </nav>
+
+  <!-- SECTION HEADER -->
+  <div class="section-header">
+    <h2>Explore Art Work</h2>
+    <span class="see-all">See All</span>
+  </div>
+
+  <!-- NFT CARDS -->
+  <!--
+    .cards-row → display: flex (4 cards per row)
+    Each .nft-card → position: relative
+    .like-btn & .card-price → position: absolute
+  -->
+  <div class="cards-grid">
+
+    <!-- ROW 1 -->
+    <div class="cards-row">
+
+      <div class="nft-card">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=300&q=70" alt="Monocular"/>
+        <span class="like-btn">♡ 54.1k</span>
+        <span class="card-price">0.5 ETH</span>
+        <div class="card-body">
+          <p class="card-name">Monocular</p>
+          <button class="bid-btn">Place Bid</button>
+        </div>
+      </div>
+
+      <div class="nft-card">
+        <img src="https://images.unsplash.com/photo-1608889476518-738c9b1dcb40?w=300&q=70" alt="Horn Mask"/>
+        <span class="like-btn">♡ 32.4k</span>
+        <span class="card-price">1.2 ETH</span>
+        <div class="card-body">
+          <p class="card-name">Horn Mask</p>
+          <button class="bid-btn">Place Bid</button>
+        </div>
+      </div>
+
+      <div class="nft-card">
+        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=300&q=70" alt="Light Moon"/>
+        <span class="like-btn">♡ 88.9k</span>
+        <span class="card-price">2.0 ETH</span>
+        <div class="card-body">
+          <p class="card-name">Light Moon</p>
+          <button class="bid-btn">Place Bid</button>
+        </div>
+      </div>
+
+      <div class="nft-card">
+        <img src="https://images.unsplash.com/photo-1634193295627-1cdddf751ebf?w=300&q=70" alt="Skull Wire"/>
+        <span class="like-btn">♡ 70.3k</span>
+        <span class="card-price">0.8 ETH</span>
+        <div class="card-body">
+          <p class="card-name">Skull Wire</p>
+          <button class="bid-btn">Place Bid</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="cards-row">
+
+      <div class="nft-card">
+        <img src="https://images.unsplash.com/photo-1635322966219-b75ed372eb01?w=300&q=70" alt="Spiderman"/>
+        <span class="like-btn">♡ 24.3k</span>
+        <span class="card-price">1.5 ETH</span>
+        <div class="card-body">
+          <p class="card-name">Spiderman</p>
+          <button class="bid-btn">Place Bid</button>
+        </div>
+      </div>
+
+      <div class="nft-card">
+        <img src="https://images.unsplash.com/photo-1636622433525-127afdf3662d?w=300&q=70" alt="DeadPool"/>
+        <span class="like-btn">♡ 58.7k</span>
+        <span class="card-price">3.1 ETH</span>
+        <div class="card-body">
+          <p class="card-name">DeadPool</p>
+          <button class="bid-btn">Place Bid</button>
+        </div>
+      </div>
+
+      <div class="nft-card">
+        <img src="https://images.unsplash.com/photo-1614854262318-831574f15f1f?w=300&q=70" alt="White Eye"/>
+        <span class="like-btn">♡ 43.1k</span>
+        <span class="card-price">0.9 ETH</span>
+        <div class="card-body">
+          <p class="card-name">White Eye</p>
+          <button class="bid-btn">Place Bid</button>
+        </div>
+      </div>
+
+      <div class="nft-card">
+        <img src="https://images.unsplash.com/photo-1617791160588-241658c0f566?w=300&q=70" alt="Plastic Spiral"/>
+        <span class="like-btn">♡ 19.5k</span>
+        <span class="card-price">1.1 ETH</span>
+        <div class="card-body">
+          <p class="card-name">Plastic Spiral</p>
+          <button class="bid-btn">Place Bid</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
