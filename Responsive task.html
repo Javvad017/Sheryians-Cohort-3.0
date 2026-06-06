@@ -1,0 +1,1024 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .tl-site {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf9f6;
+    color: #1e1c19;
+    overflow: hidden;
+  }
+
+  .tl-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: #faf9f6;
+    border-bottom: 0.5px solid #d4d0c7;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .tl-nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .tl-nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e1c19;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .tl-nav-links a:hover { color: #3a6b3a; }
+
+  .tl-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #1e1c19;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .tl-logo span { font-style: italic; color: #3a6b3a; }
+
+  .tl-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .tl-nav-right a {
+    text-decoration: none;
+    color: #1e1c19;
+    text-transform: uppercase;
+  }
+
+  .tl-cart-btn {
+    background: #1e1c19;
+    color: #faf9f6 !important;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 12px !important;
+  }
+
+  .tl-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+    background: #2a2857;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tl-hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 56px;
+    z-index: 2;
+  }
+
+  .tl-hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #a8c5a0;
+    margin-bottom: 20px;
+  }
+
+  .tl-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #faf9f6;
+    margin-bottom: 20px;
+  }
+
+  .tl-hero-title em {
+    font-style: italic;
+    color: #a8c5a0;
+  }
+
+  .tl-hero-sub {
+    font-size: 15px;
+    color: #c8c5be;
+    line-height: 1.65;
+    max-width: 380px;
+    margin-bottom: 36px;
+  }
+
+  .tl-btn-primary {
+    display: inline-block;
+    background: #a8c5a0;
+    color: #1e1c19;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    width: fit-content;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+
+  .tl-btn-primary:hover { background: #90b48a; }
+
+  .tl-hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #3a3770;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tl-hero-visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .tl-matcha-tin {
+    width: 180px;
+    height: 220px;
+    background: linear-gradient(145deg, #5a9967 0%, #3a6b3a 60%, #2d5230 100%);
+    border-radius: 16px 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.4), -8px -8px 30px rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .tl-tin-label {
+    background: #faf9f6;
+    border-radius: 10px;
+    padding: 16px 20px;
+    width: 130px;
+    text-align: center;
+  }
+
+  .tl-tin-label-brand {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 4px;
+  }
+
+  .tl-tin-label-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2d5230;
+    line-height: 1.3;
+  }
+
+  .tl-tin-lid {
+    position: absolute;
+    top: -14px;
+    width: 190px;
+    height: 28px;
+    background: linear-gradient(145deg, #6aad77 0%, #4a8050 100%);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  .tl-floating-leaf {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.15;
+    color: #a8c5a0;
+    font-family: serif;
+  }
+
+  .tl-announce {
+    background: #3a6b3a;
+    color: #faf9f6;
+    text-align: center;
+    font-size: 12px;
+    padding: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .tl-section { padding: 64px 40px; }
+
+  .tl-section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #3a6b3a;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .tl-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #1e1c19;
+    margin-bottom: 40px;
+  }
+
+  .tl-section-title em { font-style: italic; color: #3a6b3a; }
+
+  .tl-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .tl-product-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 0.5px solid #e0ddd5;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .tl-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+
+  .tl-product-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+  }
+
+  .tl-product-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  .tl-product-body { padding: 16px; }
+
+  .tl-product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1e1c19;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .tl-product-desc {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .tl-product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tl-product-price {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e1c19;
+  }
+
+  .tl-add-btn {
+    background: #1e1c19;
+    color: #faf9f6;
+    border: none;
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .tl-add-btn:hover { background: #3a6b3a; }
+
+  .tl-story {
+    background: #2a2857;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 340px;
+  }
+
+  .tl-story-left {
+    padding: 60px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .tl-story-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #a8c5a0;
+    margin-bottom: 16px;
+  }
+
+  .tl-story-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #faf9f6;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .tl-story-body {
+    font-size: 15px;
+    color: #c0bdb6;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 400px;
+  }
+
+  .tl-story-right {
+    background: #1e1b40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background-color: #3a3770;
+  }
+
+  .tl-value-card {
+    background: #2a2857;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .tl-value-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(168,197,160,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .tl-value-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #faf9f6;
+    line-height: 1.3;
+  }
+
+  .tl-value-sub {
+    font-size: 12px;
+    color: #a8a5a0;
+    line-height: 1.4;
+  }
+
+  .tl-reviews { background: #f5f3ee; padding: 64px 40px; }
+
+  .tl-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .tl-review-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 0.5px solid #e0ddd5;
+  }
+
+  .tl-review-stars {
+    color: #c8891a;
+    font-size: 14px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .tl-review-text {
+    font-size: 14px;
+    color: #3a3830;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .tl-review-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tl-review-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .tl-review-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e1c19;
+  }
+
+  .tl-review-product {
+    font-size: 11px;
+    color: #888;
+  }
+
+  .tl-lattes { padding: 64px 40px; }
+
+  .tl-lattes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .tl-latte-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    cursor: pointer;
+  }
+
+  .tl-latte-card:hover .tl-latte-overlay { opacity: 0.85; }
+
+  .tl-latte-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+
+  .tl-latte-content { position: relative; z-index: 2; }
+
+  .tl-latte-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+  }
+
+  .tl-latte-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .tl-latte-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .tl-latte-btn {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .tl-journal { padding: 64px 40px; background: #faf9f6; }
+
+  .tl-journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .tl-journal-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 0.5px solid #e0ddd5;
+    cursor: pointer;
+  }
+
+  .tl-journal-card:hover .tl-journal-title { color: #3a6b3a; }
+
+  .tl-journal-img {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+
+  .tl-journal-body { padding: 16px; }
+
+  .tl-journal-cat {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3a6b3a;
+    margin-bottom: 6px;
+  }
+
+  .tl-journal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1e1c19;
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+
+  .tl-footer {
+    background: #1e1c19;
+    color: #c0bdb6;
+    padding: 48px 40px 32px;
+  }
+
+  .tl-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .tl-footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #faf9f6;
+    margin-bottom: 12px;
+  }
+
+  .tl-footer-brand em { color: #a8c5a0; font-style: italic; }
+
+  .tl-footer-tagline {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #888;
+    margin-bottom: 20px;
+  }
+
+  .tl-email-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tl-email-input {
+    flex: 1;
+    background: #2c2a27;
+    border: 0.5px solid #3a3830;
+    color: #faf9f6;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+
+  .tl-email-input::placeholder { color: #666; }
+
+  .tl-email-btn {
+    background: #a8c5a0;
+    color: #1e1c19;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .tl-footer-col-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #faf9f6;
+    margin-bottom: 16px;
+  }
+
+  .tl-footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .tl-footer-links a {
+    font-size: 13px;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .tl-footer-links a:hover { color: #a8c5a0; }
+
+  .tl-footer-bottom {
+    border-top: 0.5px solid #2c2a27;
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #555;
+  }
+
+  .tl-social { display: flex; gap: 16px; }
+
+  .tl-social a {
+    color: #555;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .tl-social a:hover { color: #a8c5a0; }
+
+  .tl-divider {
+    height: 1px;
+    background: #e8e5de;
+  }
+
+  .tl-center { text-align: center; }
+  .tl-cta { margin-top: 40px; display: flex; justify-content: center; }
+</style>
+
+<div class="tl-site">
+
+  <div class="tl-announce">
+    <i class="ti ti-leaf" aria-hidden="true"></i> Free US shipping on orders over $75 &nbsp;·&nbsp; Compostable packaging &nbsp;·&nbsp; Founded in Colorado 2004
+  </div>
+
+  <nav class="tl-nav">
+    <ul class="tl-nav-links">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Learn</a></li>
+      <li><a href="#">Reviews</a></li>
+    </ul>
+
+    <div class="tl-logo">
+      Two <span>Leaves</span><br>and a Bud
+    </div>
+
+    <div class="tl-nav-right">
+      <a href="#">Wholesale</a>
+      <a href="#">Journal</a>
+      <a href="#" class="tl-cart-btn"><i class="ti ti-shopping-bag" aria-hidden="true"></i> Cart (0)</a>
+    </div>
+  </nav>
+
+  <section class="tl-hero">
+    <div class="tl-hero-left">
+      <p class="tl-hero-eyebrow"><i class="ti ti-leaf" aria-hidden="true"></i> &nbsp; New — Meet Your Matcha</p>
+      <h1 class="tl-hero-title">A great cup<br>starts with a<br><em>careful pluck.</em></h1>
+      <p class="tl-hero-sub">Named for what gets plucked with every pinch of a tea plant — the top two leaves and one bud. Quality without pretense, since 2004.</p>
+      <a href="#" class="tl-btn-primary">Shop All Teas</a>
+    </div>
+    <div class="tl-hero-right">
+      <div class="tl-hero-visual">
+        <div style="position:relative">
+          <div class="tl-tin-lid"></div>
+          <div class="tl-matcha-tin">
+            <div class="tl-tin-label">
+              <div class="tl-tin-label-brand">Two Leaves and a Bud</div>
+              <div class="tl-tin-label-name">Ceremonial<br>Matcha</div>
+              <div style="font-size:9px;color:#999;margin-top:4px;">1 oz Tin · Organic</div>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:30px;right:30px;background:rgba(168,197,160,0.15);border:1px solid rgba(168,197,160,0.3);border-radius:12px;padding:12px 16px;text-align:right">
+          <div style="font-size:11px;color:#a8c5a0;margin-bottom:2px;">Best Seller</div>
+          <div style="font-family:'Playfair Display',serif;font-size:16px;color:#faf9f6;font-weight:600">Ceremonial Matcha</div>
+          <div style="font-size:13px;color:#a8c5a0;margin-top:2px;">From $24.95</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-section">
+    <p class="tl-section-eyebrow">Shop Best Sellers</p>
+    <h2 class="tl-section-title">A cup that fits <em>the moment.</em></h2>
+
+    <div class="tl-products-grid">
+
+      <div class="tl-product-card">
+        <div class="tl-product-img" style="background:#e8f4ea">
+          <span style="font-size:52px">🍵</span>
+          <span class="tl-product-tag" style="background:#d0ebd2;color:#2d5230">Matcha</span>
+        </div>
+        <div class="tl-product-body">
+          <div class="tl-product-name">Ceremonial Matcha</div>
+          <div class="tl-product-desc">1 oz Tin · Premium Japanese grade matcha for the perfect ritual.</div>
+          <div class="tl-product-footer">
+            <span class="tl-product-price">From $24.95</span>
+            <button class="tl-add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-product-card">
+        <div class="tl-product-img" style="background:#f5ede0">
+          <span style="font-size:52px">☕</span>
+          <span class="tl-product-tag" style="background:#fde8c8;color:#7a3d0a">Latte Mix</span>
+        </div>
+        <div class="tl-product-body">
+          <div class="tl-product-name">Nice Chai Latte Mix</div>
+          <div class="tl-product-desc">Not too sweet, not too spicy — a powdered latte mix made simple.</div>
+          <div class="tl-product-footer">
+            <span class="tl-product-price">From $12.95</span>
+            <button class="tl-add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-product-card">
+        <div class="tl-product-img" style="background:#eaeaf8">
+          <span style="font-size:52px">🫖</span>
+          <span class="tl-product-tag" style="background:#dcdcf5;color:#2a2857">Black Tea</span>
+        </div>
+        <div class="tl-product-body">
+          <div class="tl-product-name">Organic Earl Grey</div>
+          <div class="tl-product-desc">Bergamot-kissed black tea with a citrus aroma. A timeless classic.</div>
+          <div class="tl-product-footer">
+            <span class="tl-product-price">From $11.95</span>
+            <button class="tl-add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-product-card">
+        <div class="tl-product-img" style="background:#fdecea">
+          <span style="font-size:52px">🌶️</span>
+          <span class="tl-product-tag" style="background:#fcd5d0;color:#7a1a0a">Chai</span>
+        </div>
+        <div class="tl-product-body">
+          <div class="tl-product-name">Mountain High Chai</div>
+          <div class="tl-product-desc">An ode to Rocky Mountain roots — a spice-filled ski slope in a cup.</div>
+          <div class="tl-product-footer">
+            <span class="tl-product-price">From $11.95</span>
+            <button class="tl-add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tl-cta">
+      <a href="#" class="tl-btn-primary" style="background:#1e1c19;color:#faf9f6">Explore All Teas</a>
+    </div>
+  </section>
+
+  <div class="tl-divider"></div>
+
+  <section class="tl-story">
+    <div class="tl-story-left">
+      <p class="tl-story-eyebrow"><i class="ti ti-mountain" aria-hidden="true"></i> &nbsp; Our Origins</p>
+      <h2 class="tl-story-title">Born in<br>Colorado.</h2>
+      <p class="tl-story-body">Our founder Richard started Two Leaves and a Bud in pursuit of a truly great cup. Two decades later, that same care and curiosity guide everything we make.</p>
+      <a href="#" class="tl-btn-primary">Our Story</a>
+    </div>
+    <div class="tl-story-right">
+      <div class="tl-value-card">
+        <div class="tl-value-icon"><i class="ti ti-star" style="color:#a8c5a0" aria-hidden="true"></i></div>
+        <div class="tl-value-label">Quality, Without Pretense</div>
+        <div class="tl-value-sub">Premium teas that don't take themselves too seriously.</div>
+      </div>
+      <div class="tl-value-card">
+        <div class="tl-value-icon"><i class="ti ti-heart" style="color:#a8c5a0" aria-hidden="true"></i></div>
+        <div class="tl-value-label">Care for People & Planet</div>
+        <div class="tl-value-sub">Compostable packaging where we can.</div>
+      </div>
+      <div class="tl-value-card">
+        <div class="tl-value-icon"><i class="ti ti-eye" style="color:#a8c5a0" aria-hidden="true"></i></div>
+        <div class="tl-value-label">Transparent Sourcing</div>
+        <div class="tl-value-sub">Know where every ingredient comes from.</div>
+      </div>
+      <div class="tl-value-card">
+        <div class="tl-value-icon"><i class="ti ti-leaf" style="color:#a8c5a0" aria-hidden="true"></i></div>
+        <div class="tl-value-label">Independent Since 2004</div>
+        <div class="tl-value-sub">No corporate shortcuts. Just good tea.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-reviews">
+    <p class="tl-section-eyebrow tl-center">Reviews</p>
+    <h2 class="tl-section-title tl-center">Loved by tea people <em>everywhere.</em></h2>
+
+    <div class="tl-reviews-grid">
+      <div class="tl-review-card">
+        <div class="tl-review-stars">★★★★★</div>
+        <p class="tl-review-text">"The right amount of spice. Takes your tastebuds down a spice-filled ski slope — exactly as promised."</p>
+        <div class="tl-review-author">
+          <div class="tl-review-avatar" style="background:#c8891a">AR</div>
+          <div>
+            <div class="tl-review-name">Angelina R.</div>
+            <div class="tl-review-product">Mountain High Chai</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-review-card">
+        <div class="tl-review-stars">★★★★★</div>
+        <p class="tl-review-text">"Incredibly refreshing over ice. Light, crisp, and instantly cooling — perfect for a quick refresh any time of day."</p>
+        <div class="tl-review-author">
+          <div class="tl-review-avatar" style="background:#3a6b3a">JK</div>
+          <div>
+            <div class="tl-review-name">Jacob K.</div>
+            <div class="tl-review-product">Organic Matcha Mint</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-review-card">
+        <div class="tl-review-stars">★★★★★</div>
+        <p class="tl-review-text">"One sip and you can feel the difference — clean energy, rich flavor, and all the good stuff. Liquid GOLD."</p>
+        <div class="tl-review-author">
+          <div class="tl-review-avatar" style="background:#2a2857">HG</div>
+          <div>
+            <div class="tl-review-name">Harrison G.</div>
+            <div class="tl-review-product">Two Roots Golden Latte</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-lattes">
+    <p class="tl-section-eyebrow">Our Lattes</p>
+    <h2 class="tl-section-title">Barista blends for <em>every mood.</em></h2>
+
+    <div class="tl-lattes-grid">
+      <div class="tl-latte-card">
+        <div class="tl-latte-overlay" style="background:linear-gradient(135deg,#6b3a1e,#c8891a)"></div>
+        <div class="tl-latte-content">
+          <div class="tl-latte-badge">Nice Series</div>
+          <div class="tl-latte-name">Chai<br>Latte Mix</div>
+          <div class="tl-latte-desc">Not too sweet, not too spicy. Made simple.</div>
+          <a class="tl-latte-btn" href="#">Shop Now</a>
+        </div>
+      </div>
+      <div class="tl-latte-card">
+        <div class="tl-latte-overlay" style="background:linear-gradient(135deg,#2d5230,#5a9967)"></div>
+        <div class="tl-latte-content">
+          <div class="tl-latte-badge">Nice Series</div>
+          <div class="tl-latte-name">Matcha<br>Latte Mix</div>
+          <div class="tl-latte-desc">Finely ground green tea with just enough sweetness.</div>
+          <a class="tl-latte-btn" href="#">Shop Now</a>
+        </div>
+      </div>
+      <div class="tl-latte-card">
+        <div class="tl-latte-overlay" style="background:linear-gradient(135deg,#7a3d0a,#e8a830)"></div>
+        <div class="tl-latte-content">
+          <div class="tl-latte-badge">Two Roots</div>
+          <div class="tl-latte-name">Golden<br>Latte Mix</div>
+          <div class="tl-latte-desc">Caffeine-free turmeric + ginger. Only 6g sugar per serving.</div>
+          <a class="tl-latte-btn" href="#">Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-journal">
+    <p class="tl-section-eyebrow">Tea Journal</p>
+    <h2 class="tl-section-title">A community steeped in <em>curiosity.</em></h2>
+
+    <div class="tl-journal-grid">
+      <div class="tl-journal-card">
+        <div class="tl-journal-img" style="background:#eaeaf8">🫖</div>
+        <div class="tl-journal-body">
+          <div class="tl-journal-cat">Recipe</div>
+          <div class="tl-journal-title">London Fog Earl Grey Latte</div>
+        </div>
+      </div>
+      <div class="tl-journal-card">
+        <div class="tl-journal-img" style="background:#e8f4ea">🍵</div>
+        <div class="tl-journal-body">
+          <div class="tl-journal-cat">Recipe</div>
+          <div class="tl-journal-title">Nice Matcha Drinks to Delight</div>
+        </div>
+      </div>
+      <div class="tl-journal-card">
+        <div class="tl-journal-img" style="background:#f5ede0">☕</div>
+        <div class="tl-journal-body">
+          <div class="tl-journal-cat">Guide</div>
+          <div class="tl-journal-title">5 Reasons to Choose Organic Teas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-cta">
+      <a href="#" class="tl-btn-primary" style="background:#1e1c19;color:#faf9f6">Explore the Tea Journal</a>
+    </div>
+  </section>
+
+  <footer class="tl-footer">
+    <div class="tl-footer-grid">
+      <div>
+        <div class="tl-footer-brand">Two <em>Leaves</em> and a Bud</div>
+        <p class="tl-footer-tagline">An independent tea company from the mountains of Colorado. Sourcing the highest quality ingredients since 2004.</p>
+        <div class="tl-email-row">
+          <input class="tl-email-input" type="email" placeholder="Your email address" />
+          <button class="tl-email-btn">Subscribe</button>
+        </div>
+      </div>
+      <div>
+        <div class="tl-footer-col-title">Shop</div>
+        <ul class="tl-footer-links">
+          <li><a href="#">Whole Leaf Sachets</a></li>
+          <li><a href="#">Pure Matcha</a></li>
+          <li><a href="#">Tea Lattes</a></li>
+          <li><a href="#">Iced Tea</a></li>
+          <li><a href="#">Gifts & Samplers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="tl-footer-col-title">Learn</div>
+        <ul class="tl-footer-links">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Our Spirit</a></li>
+          <li><a href="#">Tea Journal</a></li>
+          <li><a href="#">Brewing Guides</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="tl-footer-col-title">Partners</div>
+        <ul class="tl-footer-links">
+          <li><a href="#">Café Partners</a></li>
+          <li><a href="#">Wholesale Login</a></li>
+          <li><a href="#">Rewards Program</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Reviews</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-footer-bottom">
+      <span>© Two Leaves and a Bud 2026</span>
+      <div class="tl-social">
+        <a href="#"><i class="ti ti-brand-facebook" aria-hidden="true"></i> Facebook</a>
+        <a href="#"><i class="ti ti-brand-instagram" aria-hidden="true"></i> Instagram</a>
+        <a href="#"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
